@@ -101,7 +101,17 @@ const Footer = () => {
                                     <p className="text-white text-sm font-bold uppercase tracking-wide">
                                         Reservations
                                     </p>
-                                    <p className="text-gray-500 text-xs mt-1">+44 7438 812740</p>
+                                    <a href="tel:+447486662358" className="text-gray-500 text-xs mt-1 hover:text-primary transition-colors">
+                                        +44 7486 662358
+                                    </a>
+                                    <a
+                                        href="https://wa.me/447486662358"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="block text-gray-500 text-xs mt-2 hover:text-primary transition-colors"
+                                    >
+                                        WhatsApp us
+                                    </a>
                                 </div>
                             </div>
                         </div>

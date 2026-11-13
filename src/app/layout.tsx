@@ -150,7 +150,7 @@ const restaurantSchema = {
         latitude: 53.4444,
         longitude: -2.2216,
     },
-    telephone: "+447438812740",
+    telephone: "+447486662358",
     email: "info@buttkarahi.co",
     servesCuisine: ["Pakistani", "Halal", "BBQ", "South Asian"],
     priceRange: "££",
@@ -180,7 +180,7 @@ const localBusinessSchema = {
     name: "Butt Karahi",
     image: `${SITE_URL}/gallary4.jpg`,
     url: SITE_URL,
-    telephone: "+447438812740",
+    telephone: "+447486662358",
     address: {
         "@type": "PostalAddress",
         streetAddress: "97 Wilmslow Road",

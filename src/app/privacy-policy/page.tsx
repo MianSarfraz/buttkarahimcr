@@ -182,8 +182,8 @@ export default function PrivacyPolicyPage() {
                             </p>
                             <p>
                                 Phone:{" "}
-                                <a href="tel:+447438812740" className="text-primary hover:underline">
-                                    +44 7438 812740
+                                <a href="tel:+447486662358" className="text-primary hover:underline">
+                                    +44 7486 662358
                                 </a>
                             </p>
                         </div>

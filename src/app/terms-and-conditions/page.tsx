@@ -74,7 +74,7 @@ export default function TermsAndConditionsPage() {
                         </p>
                         <p>
                             For enquiries, contact us at:{" "}
-                            <a href="tel:+447438812740" className="text-primary hover:underline">+44 7438 812740</a> or{" "}
+                            <a href="tel:+447486662358" className="text-primary hover:underline">+44 7486 662358</a> or{" "}
                             <a href="mailto:info@buttkarahi.co" className="text-primary hover:underline">info@buttkarahi.co</a>.
                         </p>
                     </Section>
@@ -189,8 +189,8 @@ export default function TermsAndConditionsPage() {
                             </p>
                             <p>
                                 Phone:{" "}
-                                <a href="tel:+447438812740" className="text-primary hover:underline">
-                                    +44 7438 812740
+                                <a href="tel:+447486662358" className="text-primary hover:underline">
+                                    +44 7486 662358
                                 </a>
                             </p>
                         </div>

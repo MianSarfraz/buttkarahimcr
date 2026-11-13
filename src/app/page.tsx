@@ -442,7 +442,19 @@ export default function Home() {
                                 </div>
                                 <div className="flex items-center gap-6">
                                     <div className="w-12 h-12 rounded-full border border-primary/20 flex items-center justify-center text-primary">📞</div>
-                                    <p className="text-white text-sm tracking-widest uppercase">+44 7438 812740</p>
+                                    <div className="flex flex-col gap-2">
+                                        <a href="tel:+447486662358" className="text-white text-sm tracking-widest uppercase hover:text-primary transition-colors">
+                                            +44 7486 662358
+                                        </a>
+                                        <a
+                                            href="https://wa.me/447486662358"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-primary text-xs tracking-widest uppercase hover:text-white transition-colors"
+                                        >
+                                            WhatsApp us
+                                        </a>
+                                    </div>
                                 </div>
                                 <div className="flex items-center gap-6">
                                     <div className="w-12 h-12 rounded-full border border-primary/20 flex items-center justify-center text-primary">🕐</div>

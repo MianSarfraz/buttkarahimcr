@@ -73,10 +73,10 @@ const signatures = [
         variants: [{ size: "Large", price: "£29.99" }]
     },
     {
-        name: "Chapli Kabab Special",
-        desc: "3 Chapli Kababs + 2 Naan. Served with fresh salad & sauce.",
+        name: "Peshawari Chapli Kabab",
+        desc: "Famous flat minced kabab with pomegranate seeds and special spices.",
         image: "/Chapli kabab-100.jpg.jpeg",
-        variants: [{ size: "Large", price: "£21.99" }]
+        variants: [{ size: "Large", price: "£6.99" }]
     },
     {
         name: "BBQ Platter",
@@ -88,7 +88,7 @@ const signatures = [
         name: "Kabuli Pulao",
         desc: "Traditional Afghan rice with carrots and raisins.",
         image: "/kabuli pulao-100.jpg.jpeg",
-        variants: [{ size: "Large", price: "£11.99" }]
+        variants: [{ size: "Large", price: "£10.99" }]
     },
     {
         name: "Charsi Tikka",
@@ -100,7 +100,7 @@ const signatures = [
         name: "Finger Fish",
         desc: "Crispy fried fresh fish fingers.",
         image: "/finger fish-100.jpg.jpeg",
-        variants: [{ size: "Large", price: "£21.99" }]
+        variants: [{ size: "1 Kg", price: "£22.99" }]
     }
 ];
 

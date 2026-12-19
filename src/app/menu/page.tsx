@@ -70,6 +70,7 @@ const IMG = {
     jugLassi: "/Lassi.jpg",
     softDrink: "/soft drink 350 ml.png",
     softDrinkCan: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=800&auto=format&fit=crop",
+    water: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=800&auto=format&fit=crop",
     sajji: "https://images.pexels.com/photos/2491275/pexels-photo-2491275.jpeg?auto=compress&cs=tinysrgb&w=800",
 };
 
@@ -138,6 +139,7 @@ const menuItems: Record<string, MenuItem[]> = {
         { name: "Jug of Lassi", desc: "A large jug of refreshing creamy lassi.", image: IMG.jugLassi, variants: [{ size: "Sweet", price: "£7.99" }, { size: "Saltish", price: "£7.99" }, { size: "Mango", price: "£7.99" }] },
         { name: "Soft Drinks (Bottle 350ml)", desc: "Chilled bottled soft drink. Select your flavour.", image: IMG.softDrink, variants: [{ size: "Coke", price: "£2.49" }, { size: "Sprite", price: "£2.49" }, { size: "Fanta", price: "£2.49" }, { size: "7up", price: "£2.49" }] },
         { name: "Soft Drinks (Can)", desc: "Chilled canned soft drink. Select your flavour.", image: IMG.softDrinkCan, variants: [{ size: "Coke", price: "£1.99" }, { size: "Diet Coke", price: "£1.99" }, { size: "Sprite", price: "£1.99" }, { size: "7up", price: "£1.99" }, { size: "Fanta", price: "£1.99" }] },
+        { name: "Water", desc: "Chilled bottled still water.", image: IMG.water, variants: [{ size: "Bottle", price: "£2.49" }] },
     ],
     "Fish": [
         { name: "Finger Fish", desc: "Crispy fried fresh fish fingers.", image: IMG.fish, variants: [{ size: "½ Kg", price: "£12.99" }, { size: "1 Kg", price: "£22.99" }] },
@@ -247,7 +249,7 @@ export default function MenuPage() {
 
             {/* Category Tabs */}
             <div className="sticky top-[72px] z-40 bg-dark/80 backdrop-blur-xl border-b border-white/5">
-                <div className="max-w-[1400px] mx-auto overflow-x-auto no-scrollbar py-6 flex justify-start gap-6 md:gap-10 px-6">
+                <div className="max-w-[1400px] mx-auto overflow-x-auto md:overflow-visible no-scrollbar py-6 flex justify-start md:flex-wrap md:justify-center gap-6 md:gap-x-10 md:gap-y-4 px-6">
                     {categories.map((cat) => (
                         <button
                             key={cat}

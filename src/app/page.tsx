@@ -132,9 +132,9 @@ export default function Home() {
         // Parallax and Reveal Animations
         const revealSections = document.querySelectorAll(".reveal-trigger");
         revealSections.forEach((section) => {
-            gsap.from(section.children, {
-                y: 50,
-                opacity: 0,
+            gsap.fromTo(section.children, { y: 50, opacity: 0 }, {
+                y: 0,
+                opacity: 1,
                 duration: 1,
                 stagger: 0.2,
                 ease: "power3.out",
@@ -297,38 +297,41 @@ export default function Home() {
             </section>
 
             {/* From Our Kitchen */}
-            <section id="kitchen" className="bg-[#080808] relative py-20 md:py-32 border-y border-white/5">
+            <section id="kitchen" className="bg-[#080808] relative py-16 md:py-24 border-y border-white/5">
                 <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-                    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16 reveal-trigger">
+                    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-6 mb-8 md:mb-12 md:max-w-[1080px] md:mx-auto">
                         <div>
                             <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs">Behind the Fire</span>
-                            <h2 className="font-display text-4xl md:text-7xl text-white mt-4">
+                            <h2 className="font-display text-4xl md:text-6xl text-white mt-3">
                                 From Our <span className="text-primary italic">Kitchen</span>
                             </h2>
                         </div>
-                        <p className="text-gray-400 font-light max-w-md md:text-right">
+                        <p className="text-gray-400 text-sm md:text-base font-light max-w-sm md:text-right">
                             No stock photos here. This is our grill, our team and our food, at 97 Wilmslow Road.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <div className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-6 px-6 md:mx-auto md:px-0 md:grid md:grid-cols-3 md:gap-8 md:max-w-[1080px] md:overflow-visible">
                         {[
-                            { img: "/photos/charcoal-grill.jpg", pos: "object-center", no: "01", title: "Over Live Coals", text: "Chops, tikka and chicken legs cooked over real charcoal for that smoky char." },
-                            { img: "/photos/chef-at-grill.jpg", pos: "object-[center_30%]", no: "02", title: "Made to Order", text: "Every dish is cooked fresh when you order. Allow about 25 minutes." },
-                            { img: "/photos/chef-presenting-platter.jpg", pos: "object-center", no: "03", title: "Served Sizzling", text: "Platters arrive on the skewer, straight from the grill to your table." },
+                            { img: "/photos/charcoal-grill.jpg", pos: "object-[center_55%]", no: "01", title: "Over Live Coals", text: "Chops, tikka and chicken legs cooked over real charcoal for that smoky char." },
+                            { img: "/photos/platter-skewer-serve.jpg", pos: "object-[center_55%]", no: "02", title: "Made to Order", text: "Every platter is grilled and plated fresh when you order. Allow about 25 minutes." },
+                            { img: "/photos/chef-presenting-platter.jpg", pos: "object-[center_45%]", no: "03", title: "Served Sizzling", text: "Kababs arrive on the skewer, straight from the grill to your table." },
                         ].map((c) => (
-                            <figure key={c.no} className="group relative overflow-hidden rounded-2xl border border-white/5 aspect-[4/5] bg-black">
-                                <img
-                                    src={c.img}
-                                    alt={c.title}
-                                    loading="lazy"
-                                    className={`w-full h-full object-cover ${c.pos} group-hover:scale-105 transition-transform duration-1000`}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
-                                <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                                    <span className="font-display text-primary text-sm tracking-[0.3em]">{c.no}</span>
-                                    <h3 className="font-display text-2xl md:text-3xl text-white italic mt-1 mb-2">{c.title}</h3>
-                                    <p className="text-gray-300 text-sm font-light leading-relaxed">{c.text}</p>
+                            <figure key={c.no} className="group snap-center shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none">
+                                <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-black aspect-[4/5]">
+                                    <img
+                                        src={c.img}
+                                        alt={c.title}
+                                        loading="lazy"
+                                        className={`w-full h-full object-cover ${c.pos} group-hover:scale-105 transition-transform duration-1000`}
+                                    />
+                                    <span className="absolute top-4 left-4 w-9 h-9 rounded-full bg-black/70 backdrop-blur border border-white/10 flex items-center justify-center text-primary text-[10px] font-bold tracking-widest">
+                                        {c.no}
+                                    </span>
+                                </div>
+                                <figcaption className="pt-4 md:pt-5">
+                                    <h3 className="font-display text-xl md:text-2xl text-white italic mb-1.5">{c.title}</h3>
+                                    <p className="text-gray-400 text-sm font-light leading-relaxed">{c.text}</p>
                                 </figcaption>
                             </figure>
                         ))}

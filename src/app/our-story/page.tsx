@@ -58,9 +58,9 @@ export default function OurStoryPage() {
         // Other Reveal Animations
         const revealTriggers = document.querySelectorAll(".reveal-trigger");
         revealTriggers.forEach((section) => {
-            gsap.from(section.children, {
-                y: 50,
-                opacity: 0,
+            gsap.fromTo(section.children, { y: 50, opacity: 0 }, {
+                y: 0,
+                opacity: 1,
                 duration: 1,
                 stagger: 0.1,
                 ease: "power3.out",

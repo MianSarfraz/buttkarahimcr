@@ -105,6 +105,18 @@ const signatures = [
     }
 ];
 
+// Dishes that orbit "The Art of Karahi": real kitchen photos alternated with menu shots.
+const orbitDishes = [
+    { img: "/photos/lamb-karahi-closeup.jpg", name: "Lamb Karahi" },
+    { img: "/Charsi TikkaCharsi Tikka-100.jpg.jpeg", name: "Charsi Tikka" },
+    { img: "/photos/smoking-bbq-platter.jpg", name: "BBQ Platter" },
+    { img: "/Desi Chicken Karahi-100.jpg.jpeg", name: "Desi Karahi" },
+    { img: "/photos/chicken-seekh-kababs.jpg", name: "Seekh Kabab" },
+    { img: "/kabuli pulao-100.jpg.jpeg", name: "Kabuli Pulao" },
+    { img: "/photos/chapli-kabab-plate.jpg", name: "Chapli Kabab" },
+    { img: "/Charsi Chops LambCharsi Chops Lamb-100.jpg.jpeg", name: "Lamb Chops" },
+];
+
 export default function Home() {
     const { addToCart } = useCart();
 
@@ -112,22 +124,10 @@ export default function Home() {
         gsap.registerPlugin(ScrollTrigger);
 
         // Rotating Plates Animation
-        gsap.to("#orbit-ring", {
-            rotation: 360,
-            duration: 50,
-            repeat: -1,
-            ease: "none",
-        });
-
-        const plates = document.querySelectorAll(".orbit-plate");
-        plates.forEach((plate) => {
-            gsap.to(plate, {
-                rotation: -360,
-                duration: 50,
-                repeat: -1,
-                ease: "none",
-            });
-        });
+        gsap.to("#orbit-ring", { rotation: 360, duration: 80, repeat: -1, ease: "none" });
+        gsap.to("#orbit-ring-inner", { rotation: -360, duration: 120, repeat: -1, ease: "none" });
+        // Counter-rotate each plate so photos and labels stay upright.
+        gsap.to(".orbit-plate", { rotation: -360, duration: 80, repeat: -1, ease: "none" });
 
         // Parallax and Reveal Animations
         const revealSections = document.querySelectorAll(".reveal-trigger");
@@ -230,43 +230,68 @@ export default function Home() {
             </section>
 
             {/* Experience Section (Rotating Plates) */}
-            <section className="relative pt-0 pb-32 bg-dark">
-                <div className="relative w-full py-52 md:py-64 min-h-[100vh] lg:min-h-[1100px] flex items-center justify-center overflow-visible">
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#080808] to-[#050505] overflow-hidden"></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-primary/5 blur-[120px] rounded-full z-0"></div>
+            <section className="relative py-24 md:py-36 bg-dark overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#0a0606] to-[#050505]"></div>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] md:w-[620px] md:h-[620px] bg-primary/10 blur-[140px] rounded-full"></div>
 
-                    <div className="relative z-20 text-center mix-blend-screen pointer-events-none mb-4 md:mb-0">
-                        <p className="text-primary text-xs font-bold uppercase tracking-[0.5em] mb-2 opacity-80">Experience</p>
-                        <h2 className="font-display text-5xl md:text-9xl text-white leading-none tracking-tight">
-                            THE ART<br />
-                            <div className="flex items-center justify-center gap-2 md:gap-4 text-primary mt-2">
-                                <span className="font-light italic text-2xl md:text-5xl">OF</span>
-                                <span className="font-urdu text-4xl md:text-7xl leading-normal mt-1 md:mt-2">کڑاہی</span>
-                            </div>
-                        </h2>
+                <div className="relative mx-auto w-[290px] h-[290px] sm:w-[440px] sm:h-[440px] md:w-[680px] md:h-[680px] lg:w-[740px] lg:h-[740px]">
+                    {/* Inner dashed ring */}
+                    <div id="orbit-ring-inner" className="absolute inset-[16%] rounded-full border border-dashed border-primary/20 pointer-events-none">
+                        <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary/60"></span>
                     </div>
 
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none z-10">
-                        <div id="orbit-ring" className="relative w-[220px] h-[220px] sm:w-[340px] sm:h-[340px] md:w-[800px] md:h-[800px] rounded-full border border-white/5 flex items-center justify-center">
-                            {/* Plate 1 */}
-                            <div className="orbit-plate absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 md:w-56 md:h-56">
-                                <div className="w-full h-full rounded-full overflow-hidden border-[2px] md:border-[4px] border-[#151515] shadow-glow relative bg-black">
-                                    <img src="/photos/lamb-karahi-closeup.jpg" className="w-full h-full object-cover transform scale-110" alt="Lamb karahi finished with ginger, green chillies and lemon at Butt Karahi Manchester" />
+                    {/* Outer ring with dishes */}
+                    <div id="orbit-ring" className="absolute inset-0 rounded-full border border-white/10 pointer-events-none">
+                        {orbitDishes.map((dish, i) => {
+                            const angle = (i / orbitDishes.length) * Math.PI * 2;
+                            const left = 50 + 50 * Math.sin(angle);
+                            const top = 50 - 50 * Math.cos(angle);
+                            return (
+                                <div
+                                    key={dish.name}
+                                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                                    style={{ left: `${left}%`, top: `${top}%` }}
+                                >
+                                    <div className="orbit-plate relative w-14 h-14 sm:w-20 sm:h-20 md:w-32 md:h-32 lg:w-36 lg:h-36">
+                                        <div className="w-full h-full rounded-full overflow-hidden border-2 md:border-4 border-[#151515] ring-1 ring-primary/30 shadow-glow bg-black">
+                                            <img src={dish.img} alt={`${dish.name} at Butt Karahi Manchester`} loading="lazy" className="w-full h-full object-cover scale-110" />
+                                        </div>
+                                        <span className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">
+                                            {dish.name}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                            {/* Plate 2 */}
-                            <div className="orbit-plate absolute top-[75%] left-[93.3%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 md:w-56 md:h-56">
-                                <div className="w-full h-full rounded-full overflow-hidden border-[2px] md:border-[4px] border-[#151515] shadow-glow relative bg-black">
-                                    <img src="/photos/smoking-bbq-platter.jpg" className="w-full h-full object-cover transform scale-110" alt="Smoking BBQ platter with fresh naan at Butt Karahi" />
-                                </div>
-                            </div>
-                            {/* Plate 3 */}
-                            <div className="orbit-plate absolute top-[75%] left-[6.7%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 md:w-56 md:h-56">
-                                <div className="w-full h-full rounded-full overflow-hidden border-[2px] md:border-[4px] border-[#151515] shadow-glow relative bg-black">
-                                    <img src="/photos/chicken-seekh-kababs.jpg" className="w-full h-full object-cover transform scale-110" alt="Chicken seekh kababs fresh off the grill at Butt Karahi" />
-                                </div>
-                            </div>
+                            );
+                        })}
+                    </div>
+
+                    {/* Centre */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-10 sm:px-16 md:px-28">
+                        <p className="text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.5em] mb-3 md:mb-4">Experience</p>
+                        <h2 className="font-display text-4xl sm:text-6xl md:text-8xl text-white leading-none tracking-tight">
+                            THE ART
+                            <span className="flex items-center justify-center gap-2 md:gap-4 text-primary mt-1 md:mt-2">
+                                <span className="font-light italic text-xl sm:text-3xl md:text-5xl">OF</span>
+                                <span className="font-urdu text-3xl sm:text-5xl md:text-7xl leading-normal">کڑاہی</span>
+                            </span>
+                        </h2>
+                        <p className="hidden sm:block text-gray-400 text-sm md:text-base font-light max-w-xs md:max-w-sm mt-4 md:mt-10">
+                            Fresh meat, iron karahis and a high flame. Every dish cooked to order.
+                        </p>
+                        <div className="hidden sm:flex items-center gap-2 md:gap-3 mt-4 md:mt-6 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/70">
+                            <span>Halal</span>
+                            <span className="w-1 h-1 rounded-full bg-primary"></span>
+                            <span>Charcoal Grill</span>
+                            <span className="w-1 h-1 rounded-full bg-primary"></span>
+                            <span>Made Fresh</span>
                         </div>
+                        <Link
+                            href="/menu"
+                            className="mt-4 md:mt-8 inline-flex items-center gap-3 px-6 py-2.5 md:px-8 md:py-3 rounded-full border border-white/15 text-white text-[9px] md:text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:border-primary transition-all duration-500"
+                        >
+                            Explore the Menu
+                        </Link>
                     </div>
                 </div>
             </section>

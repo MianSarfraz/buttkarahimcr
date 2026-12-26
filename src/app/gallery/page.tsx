@@ -6,19 +6,41 @@ import Footer from "@/components/Footer";
 import { gsap } from "gsap";
 import { Flip } from "gsap/all";
 
-const categories = ["All", "Interior", "Food", "Street", "Videos"];
+const categories = ["All", "Interior", "Food", "Kitchen", "Street", "Videos"];
 
-const galleryItems = [
-    { id: 1, category: "Interior", image: "/gallary4.jpg", size: "large" },
-    { id: 2, category: "Interior", image: "/gallary5.jpg", size: "medium" },
-    { id: 3, category: "Street", image: "/Gallery1.jpg", size: "medium" },
-    { id: 4, category: "Food", image: "/gallary6.jpg", size: "small" },
-    { id: 5, category: "Interior", image: "/Gallery.jpg", size: "medium" },
-    { id: 6, category: "Interior", image: "/gallery2.jpg", size: "large" },
-    { id: 7, category: "Food", image: "/10.jpg", size: "medium" },
-    { id: 8, category: "Food", image: "/gallary7.jpg", size: "small" },
-    { id: 9, category: "Food", image: "/gallary8.jpg", size: "medium" },
-    { id: 10, category: "Food", image: "/gallary49.jpg", size: "small" },
+type GalleryItem = { id: number; category: string; image: string; size: "large" | "medium" | "small"; alt: string; pos?: string };
+
+// Existing styled shots are kept; real photos from the restaurant are woven in between them.
+const galleryItems: GalleryItem[] = [
+    { id: 1, category: "Interior", image: "/gallary4.jpg", size: "large", alt: "Butt Karahi dining room" },
+    { id: 11, category: "Food", image: "/photos/lamb-karahi-closeup.jpg", size: "medium", alt: "Lamb karahi with ginger and green chillies" },
+    { id: 2, category: "Interior", image: "/gallary5.jpg", size: "medium", alt: "Butt Karahi interior" },
+    { id: 12, category: "Kitchen", image: "/photos/charcoal-grill.jpg", size: "small", alt: "Chops and chicken on the charcoal grill" },
+    { id: 3, category: "Street", image: "/Gallery1.jpg", size: "medium", alt: "Butt Karahi seating" },
+    { id: 13, category: "Food", image: "/photos/smoking-bbq-platter.jpg", size: "small", alt: "Smoking BBQ platter with naan" },
+    { id: 14, category: "Street", image: "/photos/facade-night.jpg", size: "large", alt: "Butt Karahi at night on Wilmslow Road", pos: "object-[center_20%]" },
+    { id: 4, category: "Food", image: "/gallary6.jpg", size: "small", alt: "Chicken over the flames" },
+    { id: 15, category: "Kitchen", image: "/photos/chef-wilmslow-road.jpg", size: "medium", alt: "Butt Karahi chef at 97 Wilmslow Road", pos: "object-[center_62%]" },
+    { id: 5, category: "Interior", image: "/Gallery.jpg", size: "medium", alt: "Booth seating with arches" },
+    { id: 16, category: "Food", image: "/photos/karahi-with-naan.jpg", size: "small", alt: "Karahi served with naan" },
+    { id: 17, category: "Interior", image: "/photos/interior-window-tables.jpg", size: "medium", alt: "Window tables set for service" },
+    { id: 6, category: "Interior", image: "/gallery2.jpg", size: "large", alt: "Table 15 set for dinner" },
+    { id: 18, category: "Food", image: "/photos/chicken-seekh-kababs.jpg", size: "small", alt: "Chicken seekh kababs" },
+    { id: 19, category: "Kitchen", image: "/photos/chef-presenting-platter.jpg", size: "medium", alt: "Platter served on the skewer" },
+    { id: 7, category: "Food", image: "/10.jpg", size: "medium", alt: "Meat over open flames" },
+    { id: 20, category: "Street", image: "/photos/neon-sign-night.jpg", size: "small", alt: "Butt Karahi neon sign", pos: "object-[center_45%]" },
+    { id: 8, category: "Food", image: "/gallary7.jpg", size: "small", alt: "Karahis on the flame" },
+    { id: 21, category: "Interior", image: "/photos/busy-dining-night.jpg", size: "large", alt: "A busy evening in the dining room" },
+    { id: 22, category: "Food", image: "/photos/mint-sodas.jpg", size: "small", alt: "Fresh mint sodas" },
+    { id: 9, category: "Food", image: "/gallary8.jpg", size: "medium", alt: "Lamb karahi close up" },
+    { id: 23, category: "Kitchen", image: "/photos/platter-skewer-serve.jpg", size: "medium", alt: "Plating a mixed grill platter" },
+    { id: 24, category: "Interior", image: "/photos/interior-neon-wall.jpg", size: "small", alt: "Neon sign in the dining room", pos: "object-[center_25%]" },
+    { id: 10, category: "Food", image: "/gallary49.jpg", size: "small", alt: "Karahi on the stove" },
+    { id: 25, category: "Food", image: "/photos/chapli-kabab-plate.jpg", size: "small", alt: "Peshawari chapli kabab" },
+    { id: 26, category: "Kitchen", image: "/photos/chef-at-grill.jpg", size: "small", alt: "Chef working the grill" },
+    { id: 27, category: "Street", image: "/photos/corner-exterior-day.jpg", size: "medium", alt: "Butt Karahi corner building by day" },
+    { id: 28, category: "Interior", image: "/photos/interior-dining-hall.jpg", size: "medium", alt: "The main dining hall" },
+    { id: 29, category: "Street", image: "/photos/street-night.jpg", size: "small", alt: "Wilmslow Road at night", pos: "object-bottom" },
 ];
 
 const videos = [
@@ -114,8 +136,9 @@ export default function GalleryPage() {
                             >
                                 <img
                                     src={item.image}
-                                    alt={`Gallery ${item.id}`}
-                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000"
+                                    alt={item.alt}
+                                    loading="lazy"
+                                    className={`w-full h-full object-cover ${item.pos ?? ""} grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000`}
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4 md:p-6">
                                     <span className="text-primary text-[10px] font-bold uppercase tracking-widest mb-1">{item.category}</span>

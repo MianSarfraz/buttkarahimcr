@@ -109,9 +109,9 @@ export default function OurStoryPage() {
                         <div className="lg:col-span-7 relative reveal-trigger">
                             <div className="relative aspect-video overflow-hidden rounded-sm">
                                 <img
-                                    src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                                    alt="Spices"
-                                    className="w-full h-full object-cover brightness-75 hover:brightness-100 transition-all duration-700"
+                                    src="/photos/karahi-with-naan.jpg"
+                                    alt="Lamb karahi served with fresh naan and roti at Butt Karahi"
+                                    className="w-full h-full object-cover object-[center_70%] brightness-75 hover:brightness-100 transition-all duration-700"
                                 />
                             </div>
                             <div className="absolute -bottom-10 -right-6 md:-right-12 bg-card-bg p-8 border border-white/10 max-w-xs shadow-xl hidden md:block">
@@ -184,6 +184,37 @@ export default function OurStoryPage() {
                 </div>
             </section>
 
+            {/* Wilmslow Road, Today */}
+            <section className="relative py-24 md:py-32 bg-[#0a0a0a] border-t border-white/5">
+                <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+                    <div className="text-center mb-12 md:mb-16 reveal-trigger">
+                        <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs">Manchester</span>
+                        <h2 className="font-display text-4xl md:text-7xl text-white mt-4">
+                            Wilmslow Road, <span className="text-primary italic">Today</span>
+                        </h2>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 auto-rows-[200px] md:auto-rows-[260px]">
+                        <figure className="col-span-2 row-span-2 relative group overflow-hidden rounded-xl border border-white/5">
+                            <img src="/photos/facade-night.jpg" alt="Butt Karahi lit up at night on Wilmslow Road" loading="lazy" className="w-full h-full object-cover object-[center_40%] group-hover:scale-105 transition-transform duration-1000" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <figcaption className="absolute bottom-5 left-5 md:bottom-8 md:left-8">
+                                <span className="block text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-1">97 Wilmslow Road</span>
+                                <span className="font-display text-2xl md:text-4xl text-white italic">On the Curry Mile</span>
+                            </figcaption>
+                        </figure>
+                        <figure className="col-span-2 md:col-span-1 row-span-2 relative group overflow-hidden rounded-xl border border-white/5">
+                            <img src="/photos/interior-dining-hall.jpg" alt="The Butt Karahi dining hall" loading="lazy" className="w-full h-full object-cover object-[center_65%] group-hover:scale-105 transition-transform duration-1000" />
+                        </figure>
+                        <figure className="relative group overflow-hidden rounded-xl border border-white/5">
+                            <img src="/photos/interior-neon-wall.jpg" alt="Butt Karahi neon sign inside the restaurant" loading="lazy" className="w-full h-full object-cover object-[center_25%] group-hover:scale-105 transition-transform duration-1000" />
+                        </figure>
+                        <figure className="relative group overflow-hidden rounded-xl border border-white/5">
+                            <img src="/photos/interior-window-tables.jpg" alt="Window tables set for service" loading="lazy" className="w-full h-full object-cover object-[center_55%] group-hover:scale-105 transition-transform duration-1000" />
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
             {/* Sizzling Karahi Section */}
             <section className="relative py-32 overflow-hidden bg-[#050505]">
                 <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full pointer-events-none"></div>
@@ -214,8 +245,8 @@ export default function OurStoryPage() {
 
                         <div className="lg:w-1/2 relative reveal-trigger">
                             <div className="relative rounded-full aspect-square w-full max-w-sm md:max-w-lg mx-auto overflow-hidden border-4 border-white/5 shadow-glow">
-                                <img src="https://images.pexels.com/photos/9609844/pexels-photo-9609844.jpeg?auto=compress&cs=tinysrgb&w=800"
-                                    alt="Sizzling Karahi" className="w-full h-full object-cover" />
+                                <img src="/photos/lamb-karahi-closeup.jpg"
+                                    alt="Sizzling lamb karahi topped with fresh ginger and green chillies" className="w-full h-full object-cover object-[center_52%]" />
                             </div>
                             <div className="absolute top-[20%] right-[20%] group">
                                 <div className="w-4 h-4 bg-primary rounded-full animate-ping absolute"></div>

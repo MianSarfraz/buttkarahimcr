@@ -219,9 +219,9 @@ export default function Home() {
                     <div className="order-1 md:order-2 relative">
                         <div className="relative z-10 img-zoom-container rounded-sm overflow-hidden border-b-4 border-primary shadow-2xl">
                             <img
-                                src="https://images.pexels.com/photos/3338497/pexels-photo-3338497.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                                alt="Chef preparing authentic Pakistani cuisine at Butt Karahi Manchester"
-                                className="w-full h-[300px] md:h-[500px] object-cover filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700 mx-auto"
+                                src="/photos/chef-wilmslow-road.jpg"
+                                alt="Butt Karahi chef at work in the kitchen at 97 Wilmslow Road, Manchester"
+                                className="w-full h-[300px] md:h-[500px] object-cover object-[center_62%] filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700 mx-auto"
                             />
                         </div>
                     </div>
@@ -250,22 +250,62 @@ export default function Home() {
                             {/* Plate 1 */}
                             <div className="orbit-plate absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 md:w-56 md:h-56">
                                 <div className="w-full h-full rounded-full overflow-hidden border-[2px] md:border-[4px] border-[#151515] shadow-glow relative bg-black">
-                                    <img src="https://images.pexels.com/photos/9609844/pexels-photo-9609844.jpeg?auto=compress&cs=tinysrgb&w=400" className="w-full h-full object-cover transform scale-110" alt="Authentic Chicken Karahi at Butt Karahi Manchester" />
+                                    <img src="/photos/lamb-karahi-closeup.jpg" className="w-full h-full object-cover transform scale-110" alt="Lamb karahi finished with ginger, green chillies and lemon at Butt Karahi Manchester" />
                                 </div>
                             </div>
                             {/* Plate 2 */}
                             <div className="orbit-plate absolute top-[75%] left-[93.3%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 md:w-56 md:h-56">
                                 <div className="w-full h-full rounded-full overflow-hidden border-[2px] md:border-[4px] border-[#151515] shadow-glow relative bg-black">
-                                    <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=400" className="w-full h-full object-cover transform scale-110" alt="Sizzling Lamb Karahi - Butt Karahi Specialty" />
+                                    <img src="/photos/smoking-bbq-platter.jpg" className="w-full h-full object-cover transform scale-110" alt="Smoking BBQ platter with fresh naan at Butt Karahi" />
                                 </div>
                             </div>
                             {/* Plate 3 */}
                             <div className="orbit-plate absolute top-[75%] left-[6.7%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 md:w-56 md:h-56">
                                 <div className="w-full h-full rounded-full overflow-hidden border-[2px] md:border-[4px] border-[#151515] shadow-glow relative bg-black">
-                                    <img src="https://images.pexels.com/photos/4958792/pexels-photo-4958792.jpeg?auto=compress&cs=tinysrgb&w=400" className="w-full h-full object-cover transform scale-110" alt="Freshly cooked Pakistani Karahi on open flame" />
+                                    <img src="/photos/chicken-seekh-kababs.jpg" className="w-full h-full object-cover transform scale-110" alt="Chicken seekh kababs fresh off the grill at Butt Karahi" />
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* From Our Kitchen */}
+            <section id="kitchen" className="bg-[#080808] relative py-20 md:py-32 border-y border-white/5">
+                <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+                    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16 reveal-trigger">
+                        <div>
+                            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs">Behind the Fire</span>
+                            <h2 className="font-display text-4xl md:text-7xl text-white mt-4">
+                                From Our <span className="text-primary italic">Kitchen</span>
+                            </h2>
+                        </div>
+                        <p className="text-gray-400 font-light max-w-md md:text-right">
+                            No stock photos here. This is our grill, our team and our food, at 97 Wilmslow Road.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                        {[
+                            { img: "/photos/charcoal-grill.jpg", pos: "object-center", no: "01", title: "Over Live Coals", text: "Chops, tikka and chicken legs cooked over real charcoal for that smoky char." },
+                            { img: "/photos/chef-at-grill.jpg", pos: "object-[center_30%]", no: "02", title: "Made to Order", text: "Every dish is cooked fresh when you order. Allow about 25 minutes." },
+                            { img: "/photos/chef-presenting-platter.jpg", pos: "object-center", no: "03", title: "Served Sizzling", text: "Platters arrive on the skewer, straight from the grill to your table." },
+                        ].map((c) => (
+                            <figure key={c.no} className="group relative overflow-hidden rounded-2xl border border-white/5 aspect-[4/5] bg-black">
+                                <img
+                                    src={c.img}
+                                    alt={c.title}
+                                    loading="lazy"
+                                    className={`w-full h-full object-cover ${c.pos} group-hover:scale-105 transition-transform duration-1000`}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                                <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                                    <span className="font-display text-primary text-sm tracking-[0.3em]">{c.no}</span>
+                                    <h3 className="font-display text-2xl md:text-3xl text-white italic mt-1 mb-2">{c.title}</h3>
+                                    <p className="text-gray-300 text-sm font-light leading-relaxed">{c.text}</p>
+                                </figcaption>
+                            </figure>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -399,8 +439,8 @@ export default function Home() {
             {/* CTA: Taste the Legacy */}
             <section className="relative py-40 flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
-                    <img src="https://instagram.flyp2-1.fna.fbcdn.net/v/t51.82787-15/603041618_17844074406656141_3772029273287348375_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzc5MjQxNjc5Njg2Nzk2MDY2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=Nk842tWqlogQ7kNvwGTddlh&_nc_oc=AdnihPozlRV6Njb2Y5PQvx76jgUFJL2Jwsl-IUvWyKmmM0rD44-1_ld4oLHrBE17t1n56nkC_iHjZC5qGd2_DVN8&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.flyp2-1.fna&_nc_gid=ki6G3Snq77n6zDBHLmnS6w&_nc_ss=8&oh=00_AfyKWEK0XY-d7XCkVOHMlBvUHZ8qeCjXt6v7pWFOWf9TXg&oe=69B4A4A6"
-                        className="w-full h-full object-cover grayscale brightness-[0.4]" alt="Traditional Pakistani Spices used at Butt Karahi Manchester" />
+                    <img src="/photos/busy-dining-night.jpg"
+                        className="w-full h-full object-cover grayscale brightness-[0.4]" alt="A busy evening in the Butt Karahi dining room on Wilmslow Road" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/80 to-transparent"></div>
                 </div>
 
@@ -435,6 +475,18 @@ export default function Home() {
                                 Gather your family, bring your friends — we&apos;ll have the table ready.
                                 We cater for all group sizes and can accommodate special occasions.
                             </p>
+                            <figure className="relative overflow-hidden rounded-2xl border border-white/5 mb-10 h-60 md:h-72">
+                                <img
+                                    src="/photos/neon-sign-night.jpg"
+                                    alt="The illuminated Butt Karahi sign at 97 Wilmslow Road at night"
+                                    loading="lazy"
+                                    className="w-full h-full object-cover object-[center_40%]"
+                                />
+                                <figcaption className="absolute inset-x-0 bottom-0 bg-black/80 backdrop-blur-sm border-t border-white/10 px-6 py-4">
+                                    <span className="block text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-1">Finding Us</span>
+                                    <span className="font-display text-lg md:text-2xl text-white italic">Look for the red sign on the Curry Mile</span>
+                                </figcaption>
+                            </figure>
                             <div className="space-y-6">
                                 <div className="flex items-center gap-6">
                                     <div className="w-12 h-12 rounded-full border border-primary/20 flex items-center justify-center text-primary">📍</div>

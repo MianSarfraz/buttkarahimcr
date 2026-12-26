@@ -76,19 +76,31 @@ export default function ReelCard({ reel }: { reel: Reel }) {
                 preload="none"
                 aria-label={`${reel.title} – Butt Karahi reel`}
             />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent pointer-events-none"></div>
-            <figcaption className="absolute left-5 bottom-5 right-16 pointer-events-none">
-                <span className="block text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-1">{reel.caption}</span>
-                <span className="font-display text-xl md:text-2xl text-white italic">{reel.title}</span>
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/90 to-transparent pointer-events-none"></div>
+            <figcaption className="absolute left-4 bottom-4 right-14 pointer-events-none truncate font-display text-base md:text-lg text-white italic">
+                {reel.title}
             </figcaption>
             <button
                 type="button"
                 onClick={toggleSound}
                 aria-label={muted ? "Turn sound on" : "Turn sound off"}
-                className="absolute right-4 bottom-5 w-10 h-10 rounded-full bg-black/60 backdrop-blur border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-colors duration-300"
+                className="absolute right-3 bottom-3 w-9 h-9 rounded-full bg-black/60 backdrop-blur border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-colors duration-300"
             >
                 {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
         </figure>
+    );
+}
+
+// Compact layout: a swipeable row on phones, a narrow centred grid on larger screens.
+export function ReelRow({ className = "" }: { className?: string }) {
+    return (
+        <div className={`flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-6 px-6 md:mx-auto md:px-0 md:grid md:grid-cols-3 md:gap-6 md:max-w-[820px] md:overflow-visible ${className}`}>
+            {latestReels.map((reel) => (
+                <div key={reel.src} className="snap-center shrink-0 w-[58vw] max-w-[240px] md:w-auto md:max-w-none">
+                    <ReelCard reel={reel} />
+                </div>
+            ))}
+        </div>
     );
 }

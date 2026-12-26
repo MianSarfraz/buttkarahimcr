@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
-import ReelCard, { latestReels } from "@/components/ReelCard";
+import { ReelRow } from "@/components/ReelCard";
 import { useCart } from "@/context/CartContext";
 import { Plus, ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
@@ -347,18 +347,16 @@ export default function Home() {
             </section>
 
             {/* Motion Series Section */}
-            <section id="gallery-videos" className="bg-[#020202] relative py-20 md:py-32">
-                <div className="max-w-[1400px] mx-auto px-6 md:px-12 text-center mb-16">
+            <section id="gallery-videos" className="bg-[#020202] relative py-16 md:py-24">
+                <div className="max-w-[1400px] mx-auto px-6 md:px-12 text-center mb-10 md:mb-12">
                     <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs">Live Action</span>
-                    <h2 className="font-display text-4xl md:text-7xl text-white mt-4">Motion Series</h2>
+                    <h2 className="font-display text-4xl md:text-6xl text-white mt-4">Motion Series</h2>
                 </div>
 
-                <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {latestReels.map((reel) => (
-                        <ReelCard key={reel.src} reel={reel} />
-                    ))}
+                <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+                    <ReelRow />
                 </div>
-                <div className="mt-12 text-center">
+                <div className="mt-8 md:mt-10 text-center">
                     <Link
                         href="/gallery"
                         className="inline-flex items-center gap-4 text-white/70 hover:text-white font-bold uppercase tracking-widest text-[10px] transition-colors duration-300 group"

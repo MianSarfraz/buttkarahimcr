@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
+import ReelCard, { latestReels } from "@/components/ReelCard";
 import { useCart } from "@/context/CartContext";
 import { Plus, ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
@@ -353,15 +354,18 @@ export default function Home() {
                 </div>
 
                 <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div className="relative group overflow-hidden rounded-2xl aspect-[9/16] border border-white/10 hover:border-primary/50 transition-colors duration-500 bg-black">
-                        <iframe className="w-full h-full" src="https://www.youtube.com/embed/258WGh1iBEA?rel=0&controls=1&showinfo=0&loop=1" title="Short 1" frameBorder="0" allowFullScreen></iframe>
-                    </div>
-                    <div className="relative group overflow-hidden rounded-2xl aspect-[9/16] border border-white/10 hover:border-primary/50 transition-colors duration-500 bg-black">
-                        <iframe className="w-full h-full" src="https://www.youtube.com/embed/J2o0Y3iFgk8?rel=0&controls=1&showinfo=0&loop=1" title="Short 2" frameBorder="0" allowFullScreen></iframe>
-                    </div>
-                    <div className="relative group overflow-hidden rounded-2xl aspect-[9/16] border border-white/10 hover:border-primary/50 transition-colors duration-500 bg-black">
-                        <iframe className="w-full h-full" src="https://www.youtube.com/embed/AHdNn-YuGk0?rel=0&controls=1&showinfo=0&loop=1" title="Short 3" frameBorder="0" allowFullScreen></iframe>
-                    </div>
+                    {latestReels.map((reel) => (
+                        <ReelCard key={reel.src} reel={reel} />
+                    ))}
+                </div>
+                <div className="mt-12 text-center">
+                    <Link
+                        href="/gallery"
+                        className="inline-flex items-center gap-4 text-white/70 hover:text-white font-bold uppercase tracking-widest text-[10px] transition-colors duration-300 group"
+                    >
+                        More videos in the gallery
+                        <span className="w-8 h-px bg-primary group-hover:w-12 transition-all duration-500"></span>
+                    </Link>
                 </div>
             </section>
 

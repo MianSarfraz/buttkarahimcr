@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { gsap } from "gsap";
 import { Flip } from "gsap/all";
+import ReelCard, { latestReels } from "@/components/ReelCard";
 
 const categories = ["All", "Interior", "Food", "Kitchen", "Street", "Videos"];
 
@@ -158,6 +159,15 @@ export default function GalleryPage() {
                         <h2 className="font-display text-3xl md:text-6xl text-white">
                             Motion <span className="text-primary italic">Series</span>
                         </h2>
+                    </div>
+
+                    <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-6 flex items-center gap-4">
+                        <span className="w-8 h-[1px] bg-primary"></span> Latest Reels
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8 mb-16 md:mb-24">
+                        {latestReels.map((reel) => (
+                            <ReelCard key={reel.src} reel={reel} />
+                        ))}
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
